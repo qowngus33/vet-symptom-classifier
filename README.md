@@ -12,6 +12,8 @@
 
 [학습 기록](data/fine_tuning_result.md)과 [트리 시각화](data/image/tree_visualization.png)를 참고하세요. 모델 출력은 실험용이며 진료 판단에 사용할 수 없습니다.
 
-## 관련 프로젝트
+## 통합 프로젝트
 
-[공공데이터 전처리](https://github.com/qowngus33/vet-data-preprocessing) · [Kochat 챗봇](https://github.com/qowngus33/vet-chatbot-kochat) · [Android 앱](https://github.com/qowngus33/vet-chatbot-android)
+[**Vet AI Assistant**](https://github.com/qowngus33/vet-ai-assistant)에서 전체 구조와 로컬 연동 테스트를 확인할 수 있습니다. 이 포크는 기존 HTML 응답 방식을 유지합니다. 챗봇과 연동할 때는 통합 저장소의 [JSON 분류 서버](https://github.com/qowngus33/vet-ai-assistant/tree/main/classifier)를 사용하세요.
+
+[공공데이터 전처리](https://github.com/qowngus33/vet-ai-assistant/tree/main/preprocessing) · [Kochat 챗봇](https://github.com/qowngus33/vet-ai-assistant/tree/main/chatbot) · [Android 앱](https://github.com/qowngus33/vet-ai-assistant/tree/main/android)
