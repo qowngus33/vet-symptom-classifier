@@ -14,4 +14,4 @@
 
 ## 관련 프로젝트
 
-[공공데이터 전처리](https://github.com/qowngus33/veterinary_public_data_preprocessing) · [Kochat 챗봇](https://github.com/qowngus33/vet_kochat) · [Android 앱](https://github.com/qowngus33/MNchatbot-front)
+[공공데이터 전처리](https://github.com/qowngus33/vet-data-preprocessing) · [Kochat 챗봇](https://github.com/qowngus33/vet-chatbot-kochat) · [Android 앱](https://github.com/qowngus33/vet-chatbot-android)
