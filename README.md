@@ -1,44 +1,17 @@
-# DecisionTree-Diagnosis-Flask
+# 반려동물 증상 분류 · Flask 데모
 
-* 한국과학기술정보연구원의 동물 질병 데이터를 사용한 주요 반려동물(고양이/강아지) 질병 예측 머신러닝 api
-* Machine learning api for predicting pet (cat/dog) diseases using veterinary public data from the Korea Institute of Science and Technology Information
+한국과학기술정보연구원의 동물 질병 데이터를 이용해 개와 고양이의 증상을 분류하는 교육용 프로젝트입니다. [AnimalAI 원본](https://github.com/AnimalAI/DecisionTree-Diagnosis-Flask)에서 포크했습니다. 현재 학습 코드는 동물별로 랜덤 포레스트를 학습합니다.
 
-</br>
+## 데이터 준비와 실행
 
-## Implementation
+원본 CSV와 학습된 모델은 이 저장소에 포함되어 있지 않습니다. [공공데이터](https://www.data.go.kr/data/15050442/fileData.do)의 열 이름과 EUC-KR 인코딩을 확인하고 `data/animal_diseaseV0.csv`를 준비합니다.
 
-* Machine Learning Model: **Random Forests**
-* Web Api: **Flask**
+1. [symtom_list_create.py](symtom_list_create.py)에서 개와 고양이 데이터를 분리하고 증상 목록을 만듭니다.
+2. [generate_model.py](generate_model.py)에서 학습을 진행합니다. `data/cat/`과 `data/dog/`에 각각 `labeledData.csv`와 `diagnose.pkl`이 필요합니다.
+3. `python app.py`로 로컬 서버를 시작하고 [입력 화면](http://127.0.0.1:5000/)을 엽니다. `POST /predict`는 동물 종류와 증상 세 칸을 받아 상위 예측 결과를 보여 줍니다.
 
-</br>
+[학습 기록](data/fine_tuning_result.md)과 [트리 시각화](data/image/tree_visualization.png)를 참고하세요. 모델 출력은 실험용이며 진료 판단에 사용할 수 없습니다.
 
-## File information
+## 관련 프로젝트
 
-#### 1. symptomList.py
-*  Create `symptomList.csv` file using `animal_diseaseV0.csv`
-*  Data in the `주요증상` column in the file `animal_diseaseV0.csv` are separated by ',', '|' and stored in a new row in `symptomList.csv`
-
-#### 2. diagnosys.py
-  * Generate data for model learning with `symptomList.csv`
-    * `labeledData.csv`
-  * Generate model from `labeledData.csv` and save models to pickle files
-    * `diagnose.pkl`
-
-#### 3. app.py
- * Use machine learning model from `diagnose.pkl`
- * Deploy machine learning model api with Flask
- * View model demo on web
-
-#### 4. test.py
-* Test the model with test datas
-
-#### 5. static/templates
-* JavaScript file for model demo on web
-
-</br>
-
-
-## Other
-* csv 파일은 Github Release에 Datasets라는 이름의 태그로 올려져있습니다.
-* The csv files are tagged with the name 'Datasets' in the Github release.
-  
+[공공데이터 전처리](https://github.com/qowngus33/veterinary_public_data_preprocessing) · [Kochat 챗봇](https://github.com/qowngus33/vet_kochat) · [Android 앱](https://github.com/qowngus33/MNchatbot-front)
